@@ -20,7 +20,10 @@ import org.bukkit.block.data.BlockData;
 import org.bukkit.command.Command;
 import org.bukkit.command.CommandSender;
 import org.bukkit.command.TabExecutor;
+import org.bukkit.entity.Entity;
 import org.bukkit.entity.EntityType;
+import org.bukkit.entity.LivingEntity;
+import org.bukkit.entity.Mob;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
 import org.bukkit.event.entity.EntityExplodeEvent;
@@ -102,7 +105,29 @@ public class Creepair extends JavaPlugin implements Listener {
 
     @EventHandler
     public void onEntityExplode(EntityExplodeEvent event) {
-        if (!worlds.contains(event.getLocation().getWorld().getName()) || event.getEntityType() != EntityType.CREEPER) {
+        if (!worlds.contains(event.getLocation().getWorld().getName())) {
+            return;
+        }
+
+        Entity entity = event.getEntity();
+
+        // Bukkit
+        boolean isVanillaCreeper = event.getEntityType() == EntityType.CREEPER;
+        // Modded variants
+        boolean isLivingMob = entity instanceof LivingEntity && entity instanceof Mob;
+
+        boolean isCreeper = isVanillaCreeper;
+
+        if (!isCreeper && isLivingMob) {
+            NamespacedKey key = entity.getType().getKey();
+            String namespace = key.getNamespace();
+            String fullKey = key.toString();
+            String subkey = key.getKey();
+            String creeper = "creeper";
+            isCreeper = fullKey == "minecraft:creeper" || namespace.contains(creeper) || subkey.contains(creeper);
+        }
+
+        if (!isCreeper) {
             return;
         }
 

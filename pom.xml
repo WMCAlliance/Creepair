@@ -3,7 +3,7 @@
    <modelVersion>4.0.0</modelVersion>
    <groupId>im.wma.dev.Creepair</groupId>
    <artifactId>Creepair</artifactId>
-   <version>0.6.0</version>
+   <version>0.7.0</version>
    <packaging>jar</packaging>
    <properties>
       <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
@@ -55,6 +55,23 @@
                <source>21</source>
                <target>21</target>
             </configuration>
+         </plugin>
+         <plugin>
+             <artifactId>maven-assembly-plugin</artifactId>
+             <executions>
+                 <execution>
+                     <phase>package</phase>
+                     <goals>
+                         <goal>single</goal>
+                     </goals>
+                 </execution>
+             </executions>
+             <configuration>
+                 <descriptorRefs>
+                     <descriptorRef>jar-with-dependencies</descriptorRef>
+                 </descriptorRefs>
+                 <outputDirectory>${basedir}/server/plugins</outputDirectory>
+             </configuration>
          </plugin>
       </plugins>
    </build>
